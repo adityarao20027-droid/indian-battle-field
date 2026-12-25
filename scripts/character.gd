@@ -27,6 +27,7 @@ var weapon_label := "ASSAULT RIFLE"
 
 func _ready() -> void:
  _build_humanoid()
+ add_to_group("combatants")
  if controlled:
   add_to_group("player")
   _setup_camera()
@@ -194,26 +195,30 @@ func _bot_motion(delta: float) -> void:
  bot_think -= delta
  if bot_think <= 0.0:
   bot_think = 0.35
-  var players := get_tree().get_nodes_in_group("player")
-  if players.size() > 0 and team_color != players[0].team_color:
-   target = players[0] as CharacterBody3D
-  elif players.size() > 0:
-   target = players[0] as CharacterBody3D
+  target = null
+  var best_distance := INF
+  for candidate in get_tree().get_nodes_in_group("combatants"):
+   if candidate == self or not is_instance_valid(candidate):
+    continue
+   if candidate.team_color == team_color:
+    continue
+   var candidate_distance := global_position.distance_to(candidate.global_position)
+   if candidate_distance < best_distance:
+    best_distance = candidate_distance
+    target = candidate
  if target == null or not is_instance_valid(target):
   return
  var to_target := target.global_position-global_position
  var distance := to_target.length()
  var direction := to_target.normalized()
- if team_color == target.team_color:
-  direction = -direction
- if distance > 8.0:
+ look_at(Vector3(target.global_position.x,global_position.y,target.global_position.z),Vector3.UP)
+ if distance > 10.0:
   velocity.x = direction.x*WALK_SPEED*0.72
   velocity.z = direction.z*WALK_SPEED*0.72
-  look_at(Vector3(target.global_position.x,global_position.y,target.global_position.z),Vector3.UP)
  else:
   velocity.x = move_toward(velocity.x,0,18*delta)
   velocity.z = move_toward(velocity.z,0,18*delta)
-  if team_color != target.team_color and fire_cooldown <= 0.0:
+  if fire_cooldown <= 0.0:
    _bot_fire()
  if not is_on_floor():
   velocity.y -= GRAVITY*delta
