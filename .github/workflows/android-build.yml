@@ -1,0 +1,31 @@
+name: Godot validation and Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-export:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.4.1
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate project scripts and import resources
+        run: godot --headless --path . --editor --quit
+      - name: Export debug APK
+        run: |
+          mkdir -p build
+          godot --headless --path . --export-debug "Android" build/indian-battle-field-debug.apk
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: indian-battle-field-debug-apk
+          path: build/indian-battle-field-debug.apk
+          if-no-files-found: error
+          retention-days: 14
