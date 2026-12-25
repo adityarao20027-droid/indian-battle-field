@@ -28,6 +28,7 @@ var weapon_label := "ASSAULT RIFLE"
 func _ready() -> void:
  _build_humanoid()
  if controlled:
+  add_to_group("player")
   _setup_camera()
   _setup_input()
  else:
