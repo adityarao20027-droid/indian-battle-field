@@ -109,9 +109,9 @@ func _spawn_squads() -> void:
 func _spawn_actor(p: Vector3,c: Color,is_player: bool,seed: int) -> void:
  var actor := CharacterBody3D.new()
  actor.set_script(load("res://scripts/character.gd"))
- actor.team_color = c
- actor.controlled = is_player
- actor.bot_seed = seed
+ actor.set("team_color",c)
+ actor.set("controlled",is_player)
+ actor.set("bot_seed",seed)
  actor.position = p
  add_child(actor)
 
