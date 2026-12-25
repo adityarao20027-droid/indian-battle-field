@@ -1,12 +1,25 @@
 extends Node3D
 
 func _ready() -> void:
+ var ground_body := StaticBody3D.new()
  var ground := MeshInstance3D.new()
  var plane := PlaneMesh.new()
  plane.size = Vector2(90,90)
  ground.mesh = plane
  ground.material_override = _material(Color(0.42,0.43,0.35))
- add_child(ground)
+ ground_body.add_child(ground)
+ var floor_collision := CollisionShape3D.new()
+ var floor_shape := BoxShape3D.new()
+ floor_shape.size = Vector3(90,1,90)
+ floor_collision.shape = floor_shape
+ floor_collision.position.y = -0.5
+ ground_body.add_child(floor_collision)
+ ground_body.position.y = -0.5
+ add_child(ground_body)
+ var sun := DirectionalLight3D.new()
+ sun.rotation_degrees = Vector3(-48,-32,0)
+ sun.light_energy = 1.1
+ add_child(sun)
  _box("Imambara-inspired facade", Vector3(0,5,-32), Vector3(26,10,3), Color(0.82,0.72,0.56))
  _box("Rumi Darwaza-inspired gateway", Vector3(30,4,0), Vector3(4,8,18), Color(0.84,0.73,0.57))
  _box("Chowk market block", Vector3(-28,3,27), Vector3(24,6,4), Color(0.73,0.49,0.34))
