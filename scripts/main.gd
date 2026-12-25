@@ -118,9 +118,33 @@ func _spawn_actor(p: Vector3,c: Color,is_player: bool,seed: int) -> void:
 func _build_hud() -> void:
  var layer := CanvasLayer.new()
  var label := Label.new()
- label.text = "INDIAN BATTLE FIELD   |   LUCKNOW   |   4v4 TEST ARENA\nWASD: MOVE     SPACE: FIRE"
+ label.text = "INDIAN BATTLE FIELD  |  LUCKNOW  |  4v4\nWASD MOVE  •  SHIFT SPRINT  •  SPACE JUMP  •  F FIRE"
  label.position = Vector2(24,18)
  label.add_theme_font_size_override("font_size",22)
  label.add_theme_color_override("font_color",Color(1,0.92,0.76))
  layer.add_child(label)
+ _add_touch_button(layer,"FIRE",Vector2(-145,-165),"fire")
+ _add_touch_button(layer,"JUMP",Vector2(-255,-165),"jump")
+ _add_touch_button(layer,"SPRINT",Vector2(-365,-165),"sprint")
+ _add_touch_button(layer,"UP",Vector2(100, -185),"move_forward")
+ _add_touch_button(layer,"DOWN",Vector2(100, -75),"move_back")
+ _add_touch_button(layer,"LEFT",Vector2(45, -130),"move_left")
+ _add_touch_button(layer,"RIGHT",Vector2(155, -130),"move_right")
  add_child(layer)
+
+func _add_touch_button(layer: CanvasLayer, caption: String, offset: Vector2, action: String) -> void:
+ var button := Button.new()
+ button.text = caption
+ button.custom_minimum_size = Vector2(92,72)
+ button.anchor_left = 1.0
+ button.anchor_right = 1.0
+ button.anchor_top = 1.0
+ button.anchor_bottom = 1.0
+ button.offset_left = offset.x
+ button.offset_right = offset.x + 92
+ button.offset_top = offset.y
+ button.offset_bottom = offset.y + 72
+ button.modulate = Color(1,1,1,0.78)
+ button.button_down.connect(func(): Input.action_press(action))
+ button.button_up.connect(func(): Input.action_release(action))
+ layer.add_child(button)
