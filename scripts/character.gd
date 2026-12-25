@@ -14,7 +14,7 @@ var fire_cooldown := 0.0
 var bot_think := 0.0
 var anim_clock := 0.0
 var move_amount := 0.0
-var target: CharacterBody3D
+var target
 var camera_pivot: Node3D
 var camera: Camera3D
 var model_root: Node3D
@@ -239,12 +239,12 @@ func _fire_weapon() -> void:
  if hit.has("collider"):
   var victim = hit["collider"]
   if victim is CharacterBody3D and victim != self and victim.has_method("take_damage"):
-   victim.take_damage(25.0)
+   victim.call("take_damage",25.0)
 
 func _bot_fire() -> void:
  fire_cooldown = 0.65
  if target and is_instance_valid(target):
-  target.take_damage(4.0)
+  target.call("take_damage",4.0)
 
 func take_damage(amount: float) -> void:
  health = maxf(0.0,health-amount)
